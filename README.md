@@ -4,6 +4,8 @@ Every housing society in a city on one map. Pick a budget (buy or rent), BHK, si
 
 Made for Windows. It works the same on macOS and Linux. It is a personal project inspired by [kairothq/flat-finder](https://github.com/kairothq/flat-finder), used with permission. The code here is a fresh rewrite.
 
+**Current focus: Bengaluru only.** The other cities are already set up in `data/cities.json` and can be added one at a time later with the same command (`py bagend.py city <id>`). Nothing else needs to change.
+
 | City | Id(s) in `data/cities.json` | Order |
 |---|---|---|
 | Bengaluru | `bangalore` | 1 |
@@ -51,7 +53,7 @@ This runs three steps, which you can also run on their own:
 - **Safe to stop.** Press Ctrl+C at any time and run the same command again. Every downloaded page is cached in `pipeline/cache/`.
 - **Polite.** One request per second. If Magicbricks starts refusing (HTTP 403 or 429, or a captcha), the run stops and tells you. Wait a few hours and run it again. Don't try to work around it.
 - **Fresh prices later.** `py bagend.py refresh bangalore` clears that city's cache. Then run `city` again. Once a month is plenty.
-- Several cities in one go: `py bagend.py city bangalore hyderabad mumbai thane navi-mumbai`
+- Adding a city later: `py bagend.py city hyderabad` (several at once also works: `py bagend.py city hyderabad mumbai`)
 - See what's configured and built: `py bagend.py cities`
 
 If step 1 says "No projects found", the Magicbricks name for that city is wrong. Open `https://www.magicbricks.com/residential-projects-in-<name>-nprid` in a browser, find the right name, and fix `magicbricks` in `data/cities.json`.
