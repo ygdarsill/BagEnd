@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BagEnd flat map</title>
+  <meta name="description" content="Every housing society in Indian cities on one map. Filter by budget, BHK, amenities and real bedroom sizes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Bag<span>End</span></div>
+    <select id="city" aria-label="City"></select>
+    <input id="q" type="search" placeholder="Search society, locality, builder  ( / )" autocomplete="off" />
+    <div class="seg" id="basemap" role="group" aria-label="Map style"></div>
+    <button id="export" class="ghost" title="Download the societies that match as a spreadsheet">Export CSV</button>
+  </header>
+
+  <main class="layout">
+    <aside id="filters" class="panel">
+      <div class="seg wide" id="mode" role="group" aria-label="Buy or rent">
+        <button data-v="buy">Buy</button><button data-v="rent">Rent</button>
+      </div>
+
+      <label class="lbl">BHK</label>
+      <div class="chips" id="bhk"></div>
+
+      <label class="lbl" for="budget">Max budget <span id="budget-unit" class="muted"></span></label>
+      <input id="budget" placeholder="e.g. 1.2cr" inputmode="decimal" />
+      <div class="chips small" id="budget-quick"></div>
+
+      <label class="lbl">Unit size (sq ft)</label>
+      <div class="row2"><input id="minSqft" placeholder="min" inputmode="numeric" /><input id="maxSqft" placeholder="max" inputmode="numeric" /></div>
+
+      <label class="lbl" for="bed">Smallest bedroom you can live with</label>
+      <input id="bed" placeholder="e.g. 11'0 x 12'0  or  3350x3660 mm" />
+      <div class="hint" id="bed-hint">Every bedroom must be at least this big, in either direction.</div>
+
+      <label class="lbl">Must have</label>
+      <div class="chips small" id="amenities"></div>
+
+      <label class="lbl">Type</label>
+      <div class="chips small" id="kinds"></div>
+
+      <label class="lbl">Status</label>
+      <div class="seg wide" id="status"><button data-v="any">Any</button><button data-v="ready">Ready</button><button data-v="uc">Under construction</button></div>
+
+      <div class="row2">
+        <div><label class="lbl" for="metro">Metro / rail within</label>
+          <select id="metro"><option value="">any</option><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select></div>
+        <div><label class="lbl" for="park">Park within</label>
+          <select id="park"><option value="">any</option><option value="300">300 m</option><option value="500">500 m</option><option value="1000">1 km</option></select></div>
+      </div>
+      <label class="lbl" for="rating">Residents' rating at least</label>
+      <select id="rating"><option value="">any</option><option value="3.5">3.5</option><option value="4">4.0</option><option value="4.5">4.5</option></select>
+
+      <label class="check"><input type="checkbox" id="unpriced" /> Include societies with no price for that BHK</label>
+      <button id="reset" class="ghost wide">Reset filters</button>
+
+      <div class="legend">
+        <div><i style="background:var(--match)"></i> Matches</div>
+        <div><i style="background:var(--likely)"></i> Likely: bedrooms read so far fit</div>
+        <div><i style="background:var(--unknown)"></i> Bedrooms not checked yet</div>
+        <div><i style="background:var(--no)"></i> Does not match</div>
+        <p class="muted">Prices marked ~ are estimates, with the working shown on the card. Tower shapes marked "approximate" are drawings, not data.</p>
+      </div>
+    </aside>
+
+    <div id="map"></div>
+
+    <aside id="side" class="panel">
+      <div id="summary"></div>
+      <div class="list-head">
+        <select id="sort" aria-label="Sort">
+          <option value="best">Best match first</option><option value="price">Price: low to high</option>
+          <option value="rating">Residents' rating</option><option value="metro">Closest to metro</option>
+        </select>
+      </div>
+      <ol id="list"></ol>
+      <section id="card" hidden></section>
+    </aside>
+  </main>
+
+  <nav class="tabs" id="tabs"><button data-t="filters">Filters</button><button data-t="map" class="on">Map</button><button data-t="side">List</button></nav>
+  <div id="loading">Loading…</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Example Society (copy this file to <city>.json, e.g. bangalore.json)",
+    "match": ["Example Society"],
+    "locality": "Whitefield",
+    "note": "Read from the builder brochure, floor plans on pages 14 to 17.",
+    "unit_types": [
+      {
+        "label": "3 BHK 1,850 sq ft", "bhk": 3, "super_sqft": 1850, "carpet_sqft": null,
+        "bedrooms": ["11'0\"x13'0\"", "12'0\"x14'0\"", "12'0\"x15'0\""],
+        "source": "https://example.com/brochure.pdf", "page": "14"
+      },
+      {
+        "label": "2 BHK 1,250 sq ft", "bhk": 2, "super_sqft": 1250,
+        "bedrooms": ["3350x3660"], "smallest_only": true,
+        "source": "https://example.com/brochure.pdf", "page": "12"
+      }
+    ]
+  }
+]

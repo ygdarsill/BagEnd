@@ -1,0 +1,19 @@
+# pipeline working files (big, re-creatable)
+pipeline/cache/
+pipeline/out/
+__pycache__/
+.pytest_cache/
+*.tmp
+
+# web
+web/node_modules/
+web/dist/
+web/.wrangler/
+.wrangler/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
