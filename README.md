@@ -27,14 +27,16 @@ Prices with **~** are estimates. The card shows how each one was worked out, for
 
 ## Setup on Windows (once)
 
-1. Install Git if you don't have it (`winget install Git.Git`). Then open **PowerShell** and run:
+1. Get the code: either `git clone https://github.com/ygdarsill/BagEnd.git`, or download the ZIP from GitHub (Code, then Download ZIP) and unzip it. Git is not needed to run BagEnd.
+2. In **PowerShell**, from the BagEnd folder:
    ```powershell
-   git clone https://github.com/ygdarsill/BagEnd.git
-   cd BagEnd
    powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
    ```
-   This installs Python, Node.js and Tesseract OCR (if missing) and the packages, then runs the tests.
-2. Close and reopen PowerShell so the new programs are on your PATH.
+   It keeps things local where it can:
+   - **Global, only if missing:** Python and Node.js.
+   - **Local:** pytest and Pillow go into `.venv\`, and website packages go into `web\node_modules\`.
+   - **Optional switches:** add `-Ocr` to also install Tesseract (only needed for `bagend.py ocr`), or `-Git` to install Git.
+3. Running BagEnd itself needs no packages, so plain `py bagend.py ...` works with your normal Python.
 
 ## Build a city
 
@@ -73,7 +75,8 @@ Portals list unit sizes but not room sizes. BagEnd gets room sizes in two ways. 
 1. **Checked by hand (most trusted).** Read the bedroom sizes from the builder brochure or the state RERA filing and add them to `data/verified/<city>.json`. Copy the format from `data/verified/_example.json`. Write sizes exactly as printed (`12'10"x16'4"` or `3350x3750` mm), and include the source link and page. Then run `py bagend.py build <city>`.
 2. **OCR of floor plan images (free, automatic, less sure):**
    ```powershell
-   py bagend.py ocr bangalore --limit 200   # try a sample first, then without --limit
+   powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1 -Ocr   # once: installs Tesseract
+   .venv\Scripts\python bagend.py ocr bangalore --limit 200   # .venv has Pillow; try a sample first
    py bagend.py build bangalore
    ```
    Tesseract reads each Magicbricks floor plan and pairs each "BEDROOM" label with the size printed under it. A plan only counts as fully read when it finds exactly as many bedrooms as the BHK. OCR makes mistakes, so spot-check a few results against the plan images.
@@ -109,7 +112,7 @@ To use your own domain: in Cloudflare, open Workers & Pages, then bagend, then C
 ## Tests
 
 ```powershell
-py -m pytest -q tests
+.venv\Scripts\python -m pytest -q tests
 cd web; npx vitest run
 ```
 

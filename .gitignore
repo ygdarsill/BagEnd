@@ -17,3 +17,6 @@ web/.wrangler/
 .DS_Store
 Thumbs.db
 .env
+
+# local Python environment
+.venv/
